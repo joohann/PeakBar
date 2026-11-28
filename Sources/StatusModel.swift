@@ -63,10 +63,17 @@ final class StatusModel: ObservableObject {
     /// status.claude.com reports a disruption and the user wants to see it: a caution triangle before the dot.
     var showsIncidentInMenuBar: Bool { settings.showIncidentInMenuBar && service?.level == .degraded }
 
-    /// Weekly usage is high enough to ring the dot in the menu bar (80% orange, 90% red).
-    var weekRing: WeekPace.Level? {
-        guard settings.warnWeekInMenuBar, let used = weekPace?.used, used >= 0.8 else { return nil }
-        return used >= 0.9 ? .critical : .ahead
+    /// The weekly limit is used up: the menu bar shows a red cross and counts down to this reset.
+    var weekFullUntil: Date? {
+        guard settings.warnWeekInMenuBar, let pace = weekPace, pace.used >= 1, pace.resetsAt > now else { return nil }
+        return pace.resetsAt
+    }
+
+    /// Weekly usage from 75% up, as a share of the limit: drawn as an arc around the dot
+    /// (orange, red from 90%). Not shown once the week is full; the red cross takes over then.
+    var weekArc: Double? {
+        guard settings.warnWeekInMenuBar, weekFullUntil == nil, let used = weekPace?.used, used >= 0.75 else { return nil }
+        return min(used, 1)
     }
 
     func refresh() {

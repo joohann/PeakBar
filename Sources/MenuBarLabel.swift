@@ -1,32 +1,31 @@
 import SwiftUI
 
 /// What sits in the menu bar itself: the coloured dot plus optional short text,
-/// e.g. "42% · Peak 2h 15m". The percentage is always the session; when weekly
-/// usage is high the dot gets an orange (80%) or red (90%) ring, and during a
-/// Claude disruption a yellow caution triangle stands before the dot.
+/// e.g. "42% · Peak 2h 15m". The percentage is always the session; from 75% weekly usage an arc
+/// around the dot shows the week, and during a Claude disruption a yellow caution triangle stands
+/// before the dot. Once the weekly limit is used up, a red cross replaces the dot and the text
+/// becomes a countdown to the weekly reset, e.g. "2d 14h".
 struct MenuBarLabel: View {
     @ObservedObject var model: StatusModel
     let l: Localizing
 
     var body: some View {
         HStack(spacing: 4) {
-            Image(nsImage: MenuBarIcon.image(for: model.indicator, ring: ring, caution: model.showsIncidentInMenuBar))
+            Image(nsImage: MenuBarIcon.image(for: model.indicator, week: model.weekArc,
+                                             caution: model.showsIncidentInMenuBar,
+                                             full: model.weekFullUntil != nil))
             if !text.isEmpty {
                 Text(text).monospacedDigit()
             }
         }
     }
 
-    private var ring: NSColor? {
-        switch model.weekRing {
-        case .critical?: return .systemRed
-        case .some: return .systemOrange
-        case nil: return nil
-        }
-    }
-
     private var text: String {
         let s = model.settings
+        if let reset = model.weekFullUntil {
+            guard s.showMenuBarUsage || s.showMenuBarText else { return "" }
+            return Formatters.duration(from: model.now, to: reset)
+        }
         var parts: [String] = []
         if s.showMenuBarUsage, let session = model.usage?.session {
             parts.append(Formatters.percent(session.percent))

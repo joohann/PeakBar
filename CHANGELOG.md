@@ -5,6 +5,8 @@
 ### New
 
 - **Think twice before opening Claude during peak hours.** An optional setting (off by default) asks, when you open the Claude desktop app during peak hours, whether you want to use it now. Quit it again, open it anyway, or silence the question for the rest of the day.
+- **New menu bar icons.** Off-peak stays green, peak hours are now red. From 75% weekly usage an arc around the dot fills with the week (orange, red from 90%), instead of a full ring from 80%.
+- **Weekly limit reached in the menu bar.** Once the week is used up, a red circle with a white cross replaces the dot and the menu bar counts down to the weekly reset, e.g. `2d 14h`, instead of showing the session percentage and peak countdown.
 
 ## 1.3.2
 
