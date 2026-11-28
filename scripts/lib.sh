@@ -33,3 +33,22 @@ sparkle_dir() {
   fi
   printf '%s' "$dir"
 }
+
+# Some Command Line Tools ship a macOS SDK whose SwiftUI needs a macro plugin they lack
+# ("plugin for module 'SwiftUIMacros' not found"). Then build against the newest SDK that works.
+pick_sdk() {
+  [[ -n "${SDKROOT:-}" ]] && return
+  local probe dir sdk
+  dir=$(mktemp -d)
+  probe="$dir/probe.swift"
+  printf 'import SwiftUI\nstruct P: View { @State var x = 0; var body: some View { Text("") } }\n' > "$probe"
+  if swiftc -typecheck "$probe" 2>/dev/null; then rm -rf "$dir"; return; fi
+  for sdk in $(ls -d "$(xcode-select -p)"/SDKs/MacOSX[0-9]*.sdk 2>/dev/null | sort -rV); do
+    if SDKROOT=$sdk swiftc -typecheck "$probe" 2>/dev/null; then
+      export SDKROOT=$sdk
+      echo "SDK: $(basename "$sdk") (de standaard-SDK mist SwiftUIMacros)." >&2
+      break
+    fi
+  done
+  rm -rf "$dir"
+}

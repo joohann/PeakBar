@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 source scripts/lib.sh
+pick_sdk
 APP_NAME=$(cfg appName)
 BUNDLE_ID=$(cfg bundleId)
 VERSION=$(cfg version)
