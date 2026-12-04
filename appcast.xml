@@ -4,23 +4,25 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>PeakBar</title>
     <item>
-      <title>PeakBar 1.4.0</title>
-      <pubDate>Sat, 28 Nov 2026 23:31:19 +0000</pubDate>
-      <sparkle:version>1.4.0</sparkle:version>
-      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+      <title>PeakBar 1.5.0</title>
+      <pubDate>Fri, 04 Dec 2026 21:59:34 +0000</pubDate>
+      <sparkle:version>1.5.0</sparkle:version>
+      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/joohann/PeakBar/releases/tag/v1.4.0</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/joohann/PeakBar/releases/tag/v1.5.0</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown"><![CDATA[
 ### New
 
-- **Think twice before opening Claude during peak hours.** An optional setting (off by default) asks, when you open the Claude desktop app during peak hours, whether you want to use it now. Quit it again, open it anyway, or silence the question for the rest of the day.
-- **New menu bar icons.** Off-peak stays green, peak hours are now red. From 75% weekly usage an arc around the dot fills with the week (orange, red from 90%), instead of a full ring from 80%.
-- **Weekly limit reached in the menu bar.** Once the week is used up, a red circle with a white cross replaces the dot and the menu bar counts down to the weekly reset, e.g. `2d 14h`, instead of showing the session percentage and peak countdown.
+- **The week takes over when it runs out first.** Once your weekly limit will run out before the current session, the menu bar shows the weekly percentage, e.g. `W 93%`, and the panel says so. PeakBar learns from your own usage how much of the week one session takes; until it has seen half a session, it switches at 90%.
+
+### Fixed
+
+- **Clearer message when Claude Code is signed out.** When the login can no longer be renewed, PeakBar now says so and tells you to run `claude auth login` in Terminal, instead of asking you to open Claude Code.
 ]]></description>
-      <enclosure url="https://github.com/joohann/PeakBar/releases/download/v1.4.0/PeakBar-1.4.0.dmg" type="application/octet-stream" sparkle:edSignature="scY+CkCWsrMRnUaVFhIIFLCySU3Ed0UUB7kIESp1mEAZEkRcNOhFd9mj5T2HULbt7biuSQKpikX974ct/rJ2Dw==" length="1962871"></enclosure>
+      <enclosure url="https://github.com/joohann/PeakBar/releases/download/v1.5.0/PeakBar-1.5.0.dmg" type="application/octet-stream" sparkle:edSignature="/MQJwQVvJzK3gYMW5PBuehRhwcfuGSzauciG/Ilw2XaOX7Pkvjv4ts6t3mYc8P7DUpxFqr8Rj+kicJJilEaPDQ==" length="1961168"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: KTijGrt9svgnbUscyqc+7hiZ74TbTP6nYmJX8dJL5Y+hh4jAWVVw7Hr46HfavCuGXjh0dEq1hUpkdy0axKy6Dg==
-length: 1927
+edSignature: qY03TmHSre9b80a4VQJiUkdC97Qcd6xejdObBQf4666GRR7/KUTlPh88kMu6S/+gLprA2zbm2I1D1ZM1s3ScDA==
+length: 1764
 -->
