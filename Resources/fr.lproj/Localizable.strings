@@ -85,3 +85,6 @@
 "guard.quit" = "Quitter %@";
 "guard.keepOpen" = "Ouvrir quand même";
 "guard.silenceToday" = "Ne plus demander aujourd’hui";
+"bar.week" = "S %@";
+"week.first" = "Votre limite hebdomadaire sera atteinte avant cette session.";
+"week.firstCost" = "Votre limite hebdomadaire sera atteinte avant cette session : une session complète prend environ %@ de la semaine.";

@@ -26,6 +26,7 @@ A tiny macOS menu bar app that shows whether it is currently **Claude peak hours
 - 🟢 off-peak, 🔴 peak hours, and a ⚠️ before the dot during a Claude disruption
 - Session percentage next to the dot, e.g. `42%`, and the peak countdown during peak hours: `42% · Peak 2h`
 - From 75% weekly usage an arc around the dot that fills with the week: orange, red from 90%
+- Once your weekly limit will run out before the current session, the menu bar shows the week instead: `W 93%`. PeakBar learns from your own usage how much of the week one session takes (stored only on your Mac); until it has seen enough, it switches at 90%
 - A red ⊗ once the weekly limit is used up, with a countdown to the reset: `2d 14h`
 
 **Panel**
@@ -74,7 +75,7 @@ All settings are on the back of the card (gear icon).
 | Menu bar | Show session usage | on |
 | | Show peak status | on |
 | | Only during peak hours | on |
-| | Ring at high weekly usage (arc from 75%, red from 90%; ⊗ with reset countdown when full) | on |
+| | Ring at high weekly usage (arc from 75%, red from 90%; `W` when the week runs out first; ⊗ with reset countdown when full) | on |
 | | Show disruptions (⚠️ before the dot) | on |
 | Notifications | Peak hours start (at the start or 1 to 60 min before) | on, 5 min |
 | | Peak ending soon (1 to 60 min before the end) | off, 5 min |

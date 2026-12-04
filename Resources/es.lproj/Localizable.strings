@@ -85,3 +85,6 @@
 "guard.quit" = "Salir de %@";
 "guard.keepOpen" = "Abrir igualmente";
 "guard.silenceToday" = "No volver a preguntar hoy";
+"bar.week" = "S %@";
+"week.first" = "Tu límite semanal se agotará antes que esta sesión.";
+"week.firstCost" = "Tu límite semanal se agotará antes que esta sesión: una sesión completa usa cerca del %@ de la semana.";

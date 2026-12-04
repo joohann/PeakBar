@@ -62,7 +62,8 @@ struct StatusFront: View {
                 }
             }
             Divider()
-            UsageSection(usage: model.usage, error: model.usageError, pace: model.weekPace, l: l)
+            UsageSection(usage: model.usage, error: model.usageError, pace: model.weekPace,
+                         weekFirst: (model.weekComesFirst, model.weekPerSession), l: l)
             Divider()
             row(l.t("window.label"), windowText)
             serviceSection

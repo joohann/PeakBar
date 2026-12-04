@@ -85,3 +85,6 @@
 "guard.quit" = "%@ beenden";
 "guard.keepOpen" = "Trotzdem öffnen";
 "guard.silenceToday" = "Heute nicht mehr fragen";
+"bar.week" = "W %@";
+"week.first" = "Dein Wochenlimit ist vor dieser Sitzung erreicht.";
+"week.firstCost" = "Dein Wochenlimit ist vor dieser Sitzung erreicht: eine volle Sitzung kostet etwa %@ der Woche.";

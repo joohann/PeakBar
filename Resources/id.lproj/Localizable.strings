@@ -85,3 +85,6 @@
 "guard.quit" = "Keluar dari %@";
 "guard.keepOpen" = "Tetap buka";
 "guard.silenceToday" = "Jangan tanya lagi hari ini";
+"bar.week" = "M %@";
+"week.first" = "Batas mingguanmu habis sebelum sesi ini.";
+"week.firstCost" = "Batas mingguanmu habis sebelum sesi ini: satu sesi penuh memakai sekitar %@ dari minggu.";

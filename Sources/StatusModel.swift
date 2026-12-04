@@ -69,6 +69,15 @@ final class StatusModel: ObservableObject {
         return pace.resetsAt
     }
 
+    /// The weekly limit will run out before the session: the menu bar shows the weekly percentage.
+    var weekComesFirst: Bool {
+        guard settings.warnWeekInMenuBar, weekFullUntil == nil, let week = usage?.week else { return false }
+        return preferences.weekCost.weekComesFirst(week: week.percent, session: usage?.session?.percent)
+    }
+
+    /// Weekly percentage points one full session takes, once learned.
+    var weekPerSession: Double? { preferences.weekCost.perSession }
+
     /// Weekly usage from 75% up, as a share of the limit: drawn as an arc around the dot
     /// (orange, red from 90%). Not shown once the week is full; the red cross takes over then.
     var weekArc: Double? {
@@ -216,7 +225,13 @@ final class StatusModel: ObservableObject {
     /// Returns false when the next attempt should back off.
     private func fetchUsage() async -> Bool {
         do {
-            usage = try await usageProvider.fetch()
+            let fresh = try await usageProvider.fetch()
+            if let old = usage {
+                var cost = preferences.weekCost
+                cost.learn(from: old, to: fresh)
+                if cost != preferences.weekCost { preferences.weekCost = cost }
+            }
+            usage = fresh
             usageError = nil
             now = clock()
             checkWeekWarning()

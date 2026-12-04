@@ -85,3 +85,6 @@
 "guard.quit" = "Quit %@";
 "guard.keepOpen" = "Open anyway";
 "guard.silenceToday" = "Don't ask again today";
+"bar.week" = "W %@";
+"week.first" = "Your weekly limit runs out before this session.";
+"week.firstCost" = "Your weekly limit runs out before this session: a full session takes about %@ of the week.";

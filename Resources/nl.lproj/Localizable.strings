@@ -84,3 +84,6 @@
 "guard.quit" = "%@ sluiten";
 "guard.keepOpen" = "Toch openen";
 "guard.silenceToday" = "Vandaag niet meer vragen";
+"bar.week" = "W %@";
+"week.first" = "Je weeklimiet raakt eerder op dan deze sessie.";
+"week.firstCost" = "Je weeklimiet raakt eerder op dan deze sessie: een volle sessie kost ongeveer %@ van de week.";

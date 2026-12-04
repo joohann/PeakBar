@@ -85,3 +85,6 @@
 "guard.quit" = "退出 %@";
 "guard.keepOpen" = "仍然打开";
 "guard.silenceToday" = "今天不再询问";
+"bar.week" = "周 %@";
+"week.first" = "每周限额会比本次会话先用完。";
+"week.firstCost" = "每周限额会比本次会话先用完：一次完整会话约占每周的 %@。";

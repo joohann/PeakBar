@@ -22,6 +22,7 @@ final class StubPreferences: PreferencesStoring {
     var sentSessionWarnings: Set<String> = []
     var notifiedUpdateVersion: String?
     var launchWarningSilencedDay: String?
+    var weekCost = WeekCost()
     func load() -> AppSettings { settings }
     func save(_ s: AppSettings) { settings = s }
 }

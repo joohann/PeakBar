@@ -85,3 +85,6 @@
 "guard.quit" = "%@ uygulamasından çık";
 "guard.keepOpen" = "Yine de aç";
 "guard.silenceToday" = "Bugün tekrar sorma";
+"bar.week" = "H %@";
+"week.first" = "Haftalık limitin bu oturumdan önce dolacak.";
+"week.firstCost" = "Haftalık limitin bu oturumdan önce dolacak: tam bir oturum haftanın yaklaşık %@ kadarını kullanır.";

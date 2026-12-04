@@ -43,6 +43,8 @@ protocol PreferencesStoring: AnyObject {
     var notifiedUpdateVersion: String? { get set }
     /// The local day ("2026-11-23") on which the Claude launch warning was silenced.
     var launchWarningSilencedDay: String? { get set }
+    /// What PeakBar learned about how much of the week a session takes.
+    var weekCost: WeekCost { get set }
 }
 
 final class UserDefaultsPreferences: PreferencesStoring {
@@ -75,6 +77,8 @@ final class UserDefaultsPreferences: PreferencesStoring {
         static let sentSessionWarnings = "sentSessionWarnings"
         static let notifiedUpdateVersion = "notifiedUpdateVersion"
         static let launchWarningSilencedDay = "launchWarningSilencedDay"
+        static let weekCostWeek = "weekCostWeek"
+        static let weekCostSession = "weekCostSession"
     }
     private let defaults: UserDefaults
 
@@ -119,5 +123,13 @@ final class UserDefaultsPreferences: PreferencesStoring {
     var launchWarningSilencedDay: String? {
         get { defaults.string(forKey: Key.launchWarningSilencedDay) }
         set { defaults.set(newValue, forKey: Key.launchWarningSilencedDay) }
+    }
+
+    var weekCost: WeekCost {
+        get { WeekCost(week: defaults.double(forKey: Key.weekCostWeek), session: defaults.double(forKey: Key.weekCostSession)) }
+        set {
+            defaults.set(newValue.week, forKey: Key.weekCostWeek)
+            defaults.set(newValue.session, forKey: Key.weekCostSession)
+        }
     }
 }

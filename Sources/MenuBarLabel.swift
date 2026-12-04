@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// What sits in the menu bar itself: the coloured dot plus optional short text,
-/// e.g. "42% · Peak 2h 15m". The percentage is always the session; from 75% weekly usage an arc
+/// e.g. "42% · Peak 2h 15m". The percentage is the session, or "W 93%" once the week will run out
+/// before the session does (learned per user, see WeekCost); from 75% weekly usage an arc
 /// around the dot shows the week, and during a Claude disruption a yellow caution triangle stands
 /// before the dot. Once the weekly limit is used up, a red cross replaces the dot and the text
 /// becomes a countdown to the weekly reset, e.g. "2d 14h".
@@ -27,7 +28,9 @@ struct MenuBarLabel: View {
             return Formatters.duration(from: model.now, to: reset)
         }
         var parts: [String] = []
-        if s.showMenuBarUsage, let session = model.usage?.session {
+        if s.showMenuBarUsage, model.weekComesFirst, let week = model.usage?.week {
+            parts.append(l.t("bar.week", Formatters.percent(week.percent)))
+        } else if s.showMenuBarUsage, let session = model.usage?.session {
             parts.append(Formatters.percent(session.percent))
         }
         if s.showMenuBarText, model.peak.isPeak || !s.peakTextOnlyDuringPeak {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+
+- **The week takes over when it runs out first.** Once your weekly limit will run out before the current session, the menu bar shows the weekly percentage, e.g. `W 93%`, and the panel says so. PeakBar learns from your own usage how much of the week one session takes; until it has seen half a session, it switches at 90%.
+
 ### Fixed
 
 - **Clearer message when Claude Code is signed out.** When the login can no longer be renewed, PeakBar now says so and tells you to run `claude auth login` in Terminal, instead of asking you to open Claude Code.

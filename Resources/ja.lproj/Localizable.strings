@@ -85,3 +85,6 @@
 "guard.quit" = "%@ を終了";
 "guard.keepOpen" = "このまま開く";
 "guard.silenceToday" = "今日はもう確認しない";
+"bar.week" = "週 %@";
+"week.first" = "このセッションより先に週の上限に達します。";
+"week.firstCost" = "このセッションより先に週の上限に達します。1回のフルセッションで週の約 %@ を使います。";

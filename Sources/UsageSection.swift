@@ -6,6 +6,8 @@ struct UsageSection: View {
     let usage: Usage?
     let error: UsageError?
     let pace: WeekPace?
+    /// The week runs out before the session; with the learned weekly share of one session, if known.
+    var weekFirst: (Bool, perSession: Double?) = (false, nil)
     let l: Localizing
 
     var body: some View {
@@ -36,6 +38,11 @@ struct UsageSection: View {
                     caption(l.t("week.runsOut", Formatters.reset(out)), color: weekColor)
                 } else if let projected = pace.projected {
                     caption(l.t("week.onTrack", Formatters.percent(projected * 100)))
+                }
+                if weekFirst.0 {
+                    caption(weekFirst.perSession.map { l.t("week.firstCost", Formatters.percent($0)) }
+                            ?? l.t("week.first"), color: weekColor)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 0) {
                     caption(l.t("week.passed", Formatters.percent(pace.elapsed * 100)))
