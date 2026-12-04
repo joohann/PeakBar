@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Clearer message when Claude Code is signed out.** When the login can no longer be renewed, PeakBar now says so and tells you to run `claude auth login` in Terminal, instead of asking you to open Claude Code.
+
 ## 1.4.0
 
 ### New

@@ -26,9 +26,9 @@
 "usage.week" = "الأسبوع";
 "usage.resets" = "إعادة التعيين %@";
 "usage.loading" = "جارٍ تحميل الاستخدام…";
-"usage.notSignedIn" = "لم تسجّل الدخول إلى Claude Code.";
+"usage.notSignedIn" = "لم تسجّل الدخول إلى Claude Code. شغّل %@ في Terminal.";
 "usage.keychainDenied" = "لا يوجد وصول إلى سلسلة المفاتيح. اسمح بالوصول ثم حدّث.";
-"usage.expired" = "انتهت صلاحية تسجيل الدخول. افتح Claude Code لتجديده.";
+"usage.expired" = "انتهت صلاحية تسجيل الدخول. شغّل %@ في Terminal لتسجيل الدخول مجددًا.";
 "usage.rateLimited" = "طلبات كثيرة جدًا. ستتم المحاولة لاحقًا.";
 "usage.unavailable" = "الاستخدام غير متاح.";
 "action.showMenuBarUsage" = "إظهار استخدام الجلسة";

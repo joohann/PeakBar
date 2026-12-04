@@ -26,9 +26,9 @@
 "usage.week" = "Hafta";
 "usage.resets" = "Sıfırlanma %@";
 "usage.loading" = "Kullanım yükleniyor…";
-"usage.notSignedIn" = "Claude Code'a giriş yapılmamış.";
+"usage.notSignedIn" = "Claude Code'a giriş yapılmamış. Terminal'de %@ komutunu çalıştır.";
 "usage.keychainDenied" = "Anahtar Zinciri'ne erişim yok. Erişime izin verip yenile.";
-"usage.expired" = "Oturum süresi doldu. Yenilemek için Claude Code'u aç.";
+"usage.expired" = "Oturum süresi doldu. Yeniden giriş için Terminal'de %@ komutunu çalıştır.";
 "usage.rateLimited" = "Çok fazla istek. Daha sonra tekrar denenecek.";
 "usage.unavailable" = "Kullanım bilgisi yok.";
 "action.showMenuBarUsage" = "Oturum kullanımını göster";

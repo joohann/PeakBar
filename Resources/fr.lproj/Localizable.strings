@@ -26,9 +26,9 @@
 "usage.week" = "Semaine";
 "usage.resets" = "Réinitialisation %@";
 "usage.loading" = "Chargement de l’utilisation…";
-"usage.notSignedIn" = "Non connecté à Claude Code.";
+"usage.notSignedIn" = "Non connecté à Claude Code. Exécutez %@ dans Terminal.";
 "usage.keychainDenied" = "Pas d’accès au trousseau. Autorisez l’accès et actualisez.";
-"usage.expired" = "Connexion expirée. Ouvrez Claude Code pour la renouveler.";
+"usage.expired" = "Connexion expirée. Exécutez %@ dans Terminal pour vous reconnecter.";
 "usage.rateLimited" = "Trop de requêtes. Nouvel essai plus tard.";
 "usage.unavailable" = "Utilisation indisponible.";
 "action.showMenuBarUsage" = "Afficher l’utilisation";

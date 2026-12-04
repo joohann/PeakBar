@@ -60,8 +60,11 @@ struct OAuthUsageClient: UsageProviding {
             return try await fetchOnce()
         } catch UsageError.expired {
             // Let Claude Code renew its token, then try exactly once more.
-            guard await refresher.refresh() else { throw UsageError.expired }
-            return try await fetchOnce()
+            switch await refresher.refresh() {
+            case .renewed: return try await fetchOnce()
+            case .signedOut: throw UsageError.notSignedIn
+            case .failed: throw UsageError.expired
+            }
         }
     }
 

@@ -25,9 +25,9 @@
 "usage.week" = "Week";
 "usage.resets" = "Reset %@";
 "usage.loading" = "Verbruik ophalen…";
-"usage.notSignedIn" = "Niet ingelogd bij Claude Code.";
+"usage.notSignedIn" = "Niet ingelogd bij Claude Code. Voer %@ uit in Terminal.";
 "usage.keychainDenied" = "Geen toegang tot de sleutelhanger. Sta toegang toe en vernieuw.";
-"usage.expired" = "Login verlopen. Open Claude Code om te vernieuwen.";
+"usage.expired" = "Login verlopen. Voer %@ uit in Terminal om opnieuw in te loggen.";
 "usage.rateLimited" = "Te veel verzoeken. Later opnieuw.";
 "usage.unavailable" = "Verbruik niet beschikbaar.";
 "action.showMenuBarUsage" = "Sessieverbruik tonen";

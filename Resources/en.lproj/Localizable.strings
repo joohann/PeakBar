@@ -26,9 +26,9 @@
 "usage.week" = "Week";
 "usage.resets" = "Resets %@";
 "usage.loading" = "Loading usage…";
-"usage.notSignedIn" = "Not signed in to Claude Code.";
+"usage.notSignedIn" = "Not signed in to Claude Code. Run %@ in Terminal.";
 "usage.keychainDenied" = "No access to the Keychain. Allow access and refresh.";
-"usage.expired" = "Login expired. Open Claude Code to renew it.";
+"usage.expired" = "Login expired. Run %@ in Terminal to sign in again.";
 "usage.rateLimited" = "Too many requests. Trying again later.";
 "usage.unavailable" = "Usage unavailable.";
 "action.showMenuBarUsage" = "Show session usage";

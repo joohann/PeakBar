@@ -57,11 +57,14 @@ struct UsageSection: View {
         return l.t("usage.labelPlan", plan.capitalized)
     }
 
+    /// Claude Code's own sign-in command; never translated.
+    private static let loginCommand = "claude auth login"
+
     private var message: String? {
         switch error {
-        case .notSignedIn?: return l.t("usage.notSignedIn")
+        case .notSignedIn?: return l.t("usage.notSignedIn", Self.loginCommand)
         case .keychainDenied?: return l.t("usage.keychainDenied")
-        case .expired?: return l.t("usage.expired")
+        case .expired?: return l.t("usage.expired", Self.loginCommand)
         case .rateLimited?: return l.t("usage.rateLimited")
         case .unavailable?: return l.t("usage.unavailable")
         case nil: return usage == nil ? l.t("usage.loading") : nil

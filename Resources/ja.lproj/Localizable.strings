@@ -26,9 +26,9 @@
 "usage.week" = "週";
 "usage.resets" = "リセット %@";
 "usage.loading" = "使用量を読み込み中…";
-"usage.notSignedIn" = "Claude Code にサインインしていません。";
+"usage.notSignedIn" = "Claude Code にサインインしていません。ターミナルで %@ を実行してください。";
 "usage.keychainDenied" = "キーチェーンにアクセスできません。アクセスを許可して更新してください。";
-"usage.expired" = "ログインの有効期限が切れました。Claude Code を開いて更新してください。";
+"usage.expired" = "ログインの有効期限が切れました。ターミナルで %@ を実行して再度サインインしてください。";
 "usage.rateLimited" = "リクエストが多すぎます。後で再試行します。";
 "usage.unavailable" = "使用量を取得できません。";
 "action.showMenuBarUsage" = "セッション使用量を表示";
