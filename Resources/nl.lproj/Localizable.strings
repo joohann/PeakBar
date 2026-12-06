@@ -25,9 +25,9 @@
 "usage.week" = "Week";
 "usage.resets" = "Reset %@";
 "usage.loading" = "Verbruik ophalen…";
-"usage.notSignedIn" = "Niet ingelogd bij Claude Code. Voer %@ uit in Terminal.";
+"usage.notSignedIn" = "Niet ingelogd bij Claude Code.";
 "usage.keychainDenied" = "Geen toegang tot de sleutelhanger. Sta toegang toe en vernieuw.";
-"usage.expired" = "Login verlopen. Voer %@ uit in Terminal om opnieuw in te loggen.";
+"usage.expired" = "Login bij Claude Code verlopen.";
 "usage.rateLimited" = "Te veel verzoeken. Later opnieuw.";
 "usage.unavailable" = "Verbruik niet beschikbaar.";
 "action.showMenuBarUsage" = "Sessieverbruik tonen";
@@ -87,3 +87,10 @@
 "bar.week" = "W %@";
 "week.first" = "Je weeklimiet raakt eerder op dan deze sessie.";
 "week.firstCost" = "Je weeklimiet raakt eerder op dan deze sessie: een volle sessie kost ongeveer %@ van de week.";
+"usage.stale" = "Niet actueel: laatst bijgewerkt %@.";
+"usage.signingIn" = "Wachten op inloggen in je browser…";
+"usage.signInHint" = "Opent je browser. Daarna vernieuwt PeakBar vanzelf.";
+"action.signIn" = "Opnieuw inloggen";
+"action.refreshNow" = "Nu vernieuwen";
+"notify.signIn.title" = "Log opnieuw in bij Claude Code";
+"notify.signIn.body" = "PeakBar kan je verbruik niet meer lezen. Klik om in te loggen.";

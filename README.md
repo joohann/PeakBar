@@ -28,6 +28,7 @@ A tiny macOS menu bar app that shows whether it is currently **Claude peak hours
 - From 75% weekly usage an arc around the dot that fills with the week: orange, red from 90%
 - Once your weekly limit will run out before the current session, the menu bar shows the week instead: `W 93%`. PeakBar learns from your own usage how much of the week one session takes (stored only on your Mac); until it has seen enough, it switches at 90%
 - A red ⊗ once the weekly limit is used up, with a countdown to the reset: `2d 14h`
+- A cloud with a stroke before the percentage when usage has not updated for 15 minutes, and a key instead of it when Claude Code is signed out, with a Sign in again button in the panel
 
 **Panel**
 - Session (5 hours) and weekly usage with reset times

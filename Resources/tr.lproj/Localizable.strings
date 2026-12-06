@@ -26,9 +26,9 @@
 "usage.week" = "Hafta";
 "usage.resets" = "Sıfırlanma %@";
 "usage.loading" = "Kullanım yükleniyor…";
-"usage.notSignedIn" = "Claude Code'a giriş yapılmamış. Terminal'de %@ komutunu çalıştır.";
+"usage.notSignedIn" = "Claude Code'a giriş yapılmamış.";
 "usage.keychainDenied" = "Anahtar Zinciri'ne erişim yok. Erişime izin verip yenile.";
-"usage.expired" = "Oturum süresi doldu. Yeniden giriş için Terminal'de %@ komutunu çalıştır.";
+"usage.expired" = "Claude Code oturumunun süresi doldu.";
 "usage.rateLimited" = "Çok fazla istek. Daha sonra tekrar denenecek.";
 "usage.unavailable" = "Kullanım bilgisi yok.";
 "action.showMenuBarUsage" = "Oturum kullanımını göster";
@@ -88,3 +88,10 @@
 "bar.week" = "H %@";
 "week.first" = "Haftalık limitin bu oturumdan önce dolacak.";
 "week.firstCost" = "Haftalık limitin bu oturumdan önce dolacak: tam bir oturum haftanın yaklaşık %@ kadarını kullanır.";
+"usage.stale" = "Güncel değil: son güncelleme %@.";
+"usage.signingIn" = "Tarayıcıda giriş bekleniyor…";
+"usage.signInHint" = "Tarayıcını açar. Sonra PeakBar kendiliğinden yenilenir.";
+"action.signIn" = "Yeniden giriş yap";
+"action.refreshNow" = "Şimdi yenile";
+"notify.signIn.title" = "Claude Code'a yeniden giriş yap";
+"notify.signIn.body" = "PeakBar kullanımını artık okuyamıyor. Giriş için tıkla.";

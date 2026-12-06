@@ -15,9 +15,21 @@ struct MenuBarLabel: View {
             Image(nsImage: MenuBarIcon.image(for: model.indicator, week: model.weekArc,
                                              caution: model.showsIncidentInMenuBar,
                                              full: model.weekFullUntil != nil))
+            if let badge {
+                Image(systemName: badge)
+            }
             if !text.isEmpty {
                 Text(text).monospacedDigit()
             }
+        }
+    }
+
+    /// Usage is not live: a cloud with a stroke, or a key when Claude Code is signed out.
+    private var badge: String? {
+        switch model.usageFreshness {
+        case .live: return nil
+        case .stale: return "icloud.slash"
+        case .signedOut: return "key.fill"
         }
     }
 
@@ -28,7 +40,9 @@ struct MenuBarLabel: View {
             return Formatters.duration(from: model.now, to: reset)
         }
         var parts: [String] = []
-        if s.showMenuBarUsage, model.weekComesFirst, let week = model.usage?.week {
+        if model.usageFreshness == .signedOut {
+            // The key stands in for the percentage.
+        } else if s.showMenuBarUsage, model.weekComesFirst, let week = model.usage?.week {
             parts.append(l.t("bar.week", Formatters.percent(week.percent)))
         } else if s.showMenuBarUsage, let session = model.usage?.session {
             parts.append(Formatters.percent(session.percent))

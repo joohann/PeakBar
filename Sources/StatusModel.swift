@@ -12,6 +12,7 @@ final class StatusModel: ObservableObject {
     @Published private(set) var usage: Usage?
     @Published private(set) var usageError: UsageError?
     @Published private(set) var isRefreshing = false
+    @Published private(set) var isSigningIn = false
     @Published private(set) var launchAtLogin: Bool
     @Published private(set) var settings: AppSettings
     @Published private(set) var notificationsDenied = false
@@ -27,6 +28,8 @@ final class StatusModel: ObservableObject {
     private let notifier: NotificationPosting
     private let planner: NotificationPlanner
     private let updater: UpdateManaging
+    private let signer: SigningIn?
+    private var signInNotified = false
     private let clock: () -> Date
     private var scheduledPlan: [PlannedNotification]?
     private var scheduledSessionPlan: [PlannedNotification]?
@@ -37,7 +40,7 @@ final class StatusModel: ObservableObject {
     init(config: AppConfig, schedule: PeakScheduling, provider: ServiceStatusProviding,
          usageProvider: UsageProviding, loginItem: LoginItemManaging, preferences: PreferencesStoring,
          notifier: NotificationPosting, planner: NotificationPlanner, updater: UpdateManaging? = nil,
-         clock: @escaping () -> Date = Date.init) {
+         signer: SigningIn? = nil, clock: @escaping () -> Date = Date.init) {
         self.clock = clock
         self.now = clock()
         self.config = config
@@ -49,6 +52,7 @@ final class StatusModel: ObservableObject {
         self.notifier = notifier
         self.planner = planner
         self.updater = updater ?? NoUpdates()
+        self.signer = signer
         self.launchAtLogin = loginItem.isEnabled
         self.settings = preferences.load()
         start()
@@ -57,6 +61,19 @@ final class StatusModel: ObservableObject {
     var peak: PeakState { schedule.state(at: now) }
     var window: LocalWindow? { schedule.localWindow(near: now) }
     var weekPace: WeekPace? { WeekPace(window: usage?.week, now: now) }
+
+    enum UsageFreshness { case live, stale, signedOut }
+
+    /// Usage older than this counts as not up to date.
+    static let staleAfter: TimeInterval = 15 * 60
+
+    /// Whether the usage figures are live. Signed out shows at once; anything else only after
+    /// 15 minutes without a fresh reading, so one missed update does not flicker.
+    var usageFreshness: UsageFreshness {
+        if usageError == .notSignedIn || usageError == .expired { return .signedOut }
+        guard let usage else { return usageError == nil ? .live : .stale }
+        return now.timeIntervalSince(usage.fetchedAt) > Self.staleAfter ? .stale : .live
+    }
 
     var indicator: Indicator { peak.isPeak ? .peak : .offPeak }
 
@@ -81,7 +98,8 @@ final class StatusModel: ObservableObject {
     /// Weekly usage from 75% up, as a share of the limit: drawn as an arc around the dot
     /// (orange, red from 90%). Not shown once the week is full; the red cross takes over then.
     var weekArc: Double? {
-        guard settings.warnWeekInMenuBar, weekFullUntil == nil, let used = weekPace?.used, used >= 0.75 else { return nil }
+        guard settings.warnWeekInMenuBar, usageFreshness == .live, weekFullUntil == nil,
+              let used = weekPace?.used, used >= 0.75 else { return nil }
         return min(used, 1)
     }
 
@@ -92,6 +110,22 @@ final class StatusModel: ObservableObject {
             await fetchStatus()
             _ = await fetchUsage()
             isRefreshing = false
+        }
+    }
+
+    /// Fetches again when the figures are not live, e.g. when the panel opens.
+    func refreshIfStale() {
+        if usageFreshness != .live { refresh() }
+    }
+
+    /// Signs in to Claude Code again through its own command, then fetches usage.
+    func signIn() {
+        guard let signer, !isSigningIn else { return }
+        isSigningIn = true
+        Task {
+            let ok = await signer.signIn()
+            isSigningIn = false
+            if ok { refresh() }
         }
     }
 
@@ -125,6 +159,7 @@ final class StatusModel: ObservableObject {
         updater.onUpdateHandled = { [weak self] in self?.availableUpdate = nil }
         notifier.onOpen = { [weak self] id in
             if id == NotificationPlanner.updateId { self?.checkForUpdates() }
+            if id == NotificationPlanner.signInId { self?.signIn() }
         }
         ticker = Timer.publish(every: 15, tolerance: 5, on: .main, in: .common)
             .autoconnect()
@@ -233,6 +268,7 @@ final class StatusModel: ObservableObject {
             }
             usage = fresh
             usageError = nil
+            signInNotified = false
             now = clock()
             checkWeekWarning()
             checkSessionWarning()
@@ -241,6 +277,10 @@ final class StatusModel: ObservableObject {
         } catch let error as UsageError {
             Log.usage.info("usage fetch failed: \(String(describing: error), privacy: .public)")
             usageError = error
+            if usageFreshness == .signedOut, !signInNotified {
+                signInNotified = true
+                notifier.post(planner.signInNote())
+            }
         } catch {
             Log.usage.info("usage fetch failed: network")
             usageError = .unavailable

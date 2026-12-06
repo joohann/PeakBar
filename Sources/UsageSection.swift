@@ -8,6 +8,10 @@ struct UsageSection: View {
     let pace: WeekPace?
     /// The week runs out before the session; with the learned weekly share of one session, if known.
     var weekFirst: (Bool, perSession: Double?) = (false, nil)
+    var freshness: StatusModel.UsageFreshness = .live
+    var isSigningIn = false
+    var onRefresh: () -> Void = {}
+    var onSignIn: () -> Void = {}
     let l: Localizing
 
     var body: some View {
@@ -22,8 +26,26 @@ struct UsageSection: View {
                          color: weekColor, marker: pace?.elapsed)
                 weekDetails
             }
+            if freshness == .stale, let fetched = usage?.fetchedAt {
+                caption(l.t("usage.stale", Formatters.time.string(from: fetched)), color: .orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if let message {
                 Text(message).font(.caption).foregroundStyle(usage == nil ? .primary : .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if freshness == .signedOut {
+                if isSigningIn {
+                    HStack(spacing: 6) {
+                        ProgressView().controlSize(.small)
+                        caption(l.t("usage.signingIn"))
+                    }
+                } else {
+                    Button(l.t("action.signIn"), action: onSignIn).controlSize(.small)
+                    caption(l.t("usage.signInHint")).fixedSize(horizontal: false, vertical: true)
+                }
+            } else if freshness == .stale {
+                Button(l.t("action.refreshNow"), action: onRefresh).controlSize(.small)
             }
         }
     }
@@ -64,14 +86,11 @@ struct UsageSection: View {
         return l.t("usage.labelPlan", plan.capitalized)
     }
 
-    /// Claude Code's own sign-in command; never translated.
-    private static let loginCommand = "claude auth login"
-
     private var message: String? {
         switch error {
-        case .notSignedIn?: return l.t("usage.notSignedIn", Self.loginCommand)
+        case .notSignedIn?: return l.t("usage.notSignedIn")
         case .keychainDenied?: return l.t("usage.keychainDenied")
-        case .expired?: return l.t("usage.expired", Self.loginCommand)
+        case .expired?: return l.t("usage.expired")
         case .rateLimited?: return l.t("usage.rateLimited")
         case .unavailable?: return l.t("usage.unavailable")
         case nil: return usage == nil ? l.t("usage.loading") : nil

@@ -27,7 +27,8 @@ struct MenuBarApp: App {
                 preferences: preferences,
                 notifier: UserNotificationService(),
                 planner: NotificationPlanner(schedule: schedule, l: localizer),
-                updater: SparkleUpdater()
+                updater: SparkleUpdater(),
+                signer: ClaudeCLISignIn(candidatePaths: config.usage.cliPaths, appName: config.appName)
             )
             _model = StateObject(wrappedValue: model)
             self.localizer = localizer

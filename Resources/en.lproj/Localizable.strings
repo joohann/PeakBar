@@ -26,9 +26,9 @@
 "usage.week" = "Week";
 "usage.resets" = "Resets %@";
 "usage.loading" = "Loading usage…";
-"usage.notSignedIn" = "Not signed in to Claude Code. Run %@ in Terminal.";
+"usage.notSignedIn" = "Not signed in to Claude Code.";
 "usage.keychainDenied" = "No access to the Keychain. Allow access and refresh.";
-"usage.expired" = "Login expired. Run %@ in Terminal to sign in again.";
+"usage.expired" = "Login to Claude Code expired.";
 "usage.rateLimited" = "Too many requests. Trying again later.";
 "usage.unavailable" = "Usage unavailable.";
 "action.showMenuBarUsage" = "Show session usage";
@@ -88,3 +88,10 @@
 "bar.week" = "W %@";
 "week.first" = "Your weekly limit runs out before this session.";
 "week.firstCost" = "Your weekly limit runs out before this session: a full session takes about %@ of the week.";
+"usage.stale" = "Not up to date: last updated %@.";
+"usage.signingIn" = "Waiting for sign-in in your browser…";
+"usage.signInHint" = "Opens your browser. PeakBar refreshes by itself afterwards.";
+"action.signIn" = "Sign in again";
+"action.refreshNow" = "Refresh now";
+"notify.signIn.title" = "Sign in to Claude Code again";
+"notify.signIn.body" = "PeakBar can no longer read your usage. Click to sign in.";

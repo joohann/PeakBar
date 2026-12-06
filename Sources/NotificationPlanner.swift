@@ -5,6 +5,7 @@ struct NotificationPlanner {
     static let peakIds = ["peak.start", "peak.soon", "peak.ended"]
     static let sessionResetIds = ["session.reset"]
     static let updateId = "update.available"
+    static let signInId = "usage.signIn"
 
     let schedule: PeakScheduling
     let l: Localizing
@@ -57,6 +58,12 @@ struct NotificationPlanner {
         guard settings.checkForUpdates, settings.notifyUpdate, version != notified else { return nil }
         return PlannedNotification(id: Self.updateId, title: l.t("notify.update.title", version),
                                    body: l.t("notify.update.body"), date: nil)
+    }
+
+    /// Claude Code is signed out: once per sign-out, clicking it starts the sign-in.
+    func signInNote() -> PlannedNotification {
+        PlannedNotification(id: Self.signInId, title: l.t("notify.signIn.title"),
+                            body: l.t("notify.signIn.body"), date: nil)
     }
 
     // MARK: Session

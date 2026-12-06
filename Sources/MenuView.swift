@@ -20,7 +20,7 @@ struct MenuView: View {
         .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.4)
         .environment(\.layoutDirection, l.isRightToLeft ? .rightToLeft : .leftToRight)
         // Closing the panel turns the card back to the front, so it always opens on the status.
-        .background(PanelCloseObserver {
+        .background(PanelCloseObserver(onOpen: model.refreshIfStale) {
             showsSettings = false
             angle = 0
         })
@@ -63,7 +63,9 @@ struct StatusFront: View {
             }
             Divider()
             UsageSection(usage: model.usage, error: model.usageError, pace: model.weekPace,
-                         weekFirst: (model.weekComesFirst, model.weekPerSession), l: l)
+                         weekFirst: (model.weekComesFirst, model.weekPerSession),
+                         freshness: model.usageFreshness, isSigningIn: model.isSigningIn,
+                         onRefresh: model.refresh, onSignIn: model.signIn, l: l)
             Divider()
             row(l.t("window.label"), windowText)
             serviceSection

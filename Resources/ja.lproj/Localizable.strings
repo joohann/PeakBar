@@ -26,9 +26,9 @@
 "usage.week" = "週";
 "usage.resets" = "リセット %@";
 "usage.loading" = "使用量を読み込み中…";
-"usage.notSignedIn" = "Claude Code にサインインしていません。ターミナルで %@ を実行してください。";
+"usage.notSignedIn" = "Claude Code にサインインしていません。";
 "usage.keychainDenied" = "キーチェーンにアクセスできません。アクセスを許可して更新してください。";
-"usage.expired" = "ログインの有効期限が切れました。ターミナルで %@ を実行して再度サインインしてください。";
+"usage.expired" = "Claude Code のログインの有効期限が切れました。";
 "usage.rateLimited" = "リクエストが多すぎます。後で再試行します。";
 "usage.unavailable" = "使用量を取得できません。";
 "action.showMenuBarUsage" = "セッション使用量を表示";
@@ -88,3 +88,10 @@
 "bar.week" = "週 %@";
 "week.first" = "このセッションより先に週の上限に達します。";
 "week.firstCost" = "このセッションより先に週の上限に達します。1回のフルセッションで週の約 %@ を使います。";
+"usage.stale" = "最新ではありません：最終更新 %@。";
+"usage.signingIn" = "ブラウザでのサインインを待っています…";
+"usage.signInHint" = "ブラウザが開きます。その後 PeakBar が自動で更新します。";
+"action.signIn" = "再度サインイン";
+"action.refreshNow" = "今すぐ更新";
+"notify.signIn.title" = "Claude Code に再度サインイン";
+"notify.signIn.body" = "PeakBar が使用状況を読み取れません。クリックしてサインイン。";

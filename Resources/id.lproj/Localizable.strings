@@ -26,9 +26,9 @@
 "usage.week" = "Minggu";
 "usage.resets" = "Direset %@";
 "usage.loading" = "Memuat penggunaan…";
-"usage.notSignedIn" = "Belum masuk ke Claude Code. Jalankan %@ di Terminal.";
+"usage.notSignedIn" = "Belum masuk ke Claude Code.";
 "usage.keychainDenied" = "Tidak ada akses ke Keychain. Izinkan akses lalu muat ulang.";
-"usage.expired" = "Login kedaluwarsa. Jalankan %@ di Terminal untuk masuk lagi.";
+"usage.expired" = "Login Claude Code kedaluwarsa.";
 "usage.rateLimited" = "Terlalu banyak permintaan. Akan dicoba lagi nanti.";
 "usage.unavailable" = "Penggunaan tidak tersedia.";
 "action.showMenuBarUsage" = "Tampilkan penggunaan sesi";
@@ -88,3 +88,10 @@
 "bar.week" = "M %@";
 "week.first" = "Batas mingguanmu habis sebelum sesi ini.";
 "week.firstCost" = "Batas mingguanmu habis sebelum sesi ini: satu sesi penuh memakai sekitar %@ dari minggu.";
+"usage.stale" = "Tidak terbaru: terakhir diperbarui %@.";
+"usage.signingIn" = "Menunggu login di browser…";
+"usage.signInHint" = "Membuka browser. Setelah itu PeakBar memuat ulang sendiri.";
+"action.signIn" = "Masuk lagi";
+"action.refreshNow" = "Muat ulang sekarang";
+"notify.signIn.title" = "Masuk lagi ke Claude Code";
+"notify.signIn.body" = "PeakBar tidak bisa membaca penggunaanmu lagi. Klik untuk masuk.";

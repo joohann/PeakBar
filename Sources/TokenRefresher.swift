@@ -25,7 +25,7 @@ struct ClaudeCLIRefresher: TokenRefreshing {
     }
 
     func refresh() async -> RefreshOutcome {
-        guard let path = executable else {
+        guard let path = ClaudeCLI.executable(in: candidatePaths) else {
             Log.usage.info("claude CLI not found")
             return .failed
         }
@@ -53,11 +53,5 @@ struct ClaudeCLIRefresher: TokenRefreshing {
         struct Status: Decodable { let loggedIn: Bool? }
         let status = try? JSONDecoder().decode(Status.self, from: data)
         return status?.loggedIn == false ? .signedOut : .renewed
-    }
-
-    private var executable: String? {
-        candidatePaths
-            .map { NSString(string: $0).expandingTildeInPath }
-            .first { FileManager.default.isExecutableFile(atPath: $0) }
     }
 }

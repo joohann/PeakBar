@@ -26,9 +26,9 @@
 "usage.week" = "Semana";
 "usage.resets" = "Se reinicia %@";
 "usage.loading" = "Cargando uso…";
-"usage.notSignedIn" = "No has iniciado sesión en Claude Code. Ejecuta %@ en Terminal.";
+"usage.notSignedIn" = "No has iniciado sesión en Claude Code.";
 "usage.keychainDenied" = "Sin acceso al llavero. Permite el acceso y actualiza.";
-"usage.expired" = "Sesión caducada. Ejecuta %@ en Terminal para volver a iniciar sesión.";
+"usage.expired" = "La sesión de Claude Code ha caducado.";
 "usage.rateLimited" = "Demasiadas solicitudes. Se reintentará más tarde.";
 "usage.unavailable" = "Uso no disponible.";
 "action.showMenuBarUsage" = "Mostrar uso de la sesión";
@@ -88,3 +88,10 @@
 "bar.week" = "S %@";
 "week.first" = "Tu límite semanal se agotará antes que esta sesión.";
 "week.firstCost" = "Tu límite semanal se agotará antes que esta sesión: una sesión completa usa cerca del %@ de la semana.";
+"usage.stale" = "No actualizado: última actualización %@.";
+"usage.signingIn" = "Esperando el inicio de sesión en el navegador…";
+"usage.signInHint" = "Abre tu navegador. Después PeakBar se actualiza solo.";
+"action.signIn" = "Volver a iniciar sesión";
+"action.refreshNow" = "Actualizar ahora";
+"notify.signIn.title" = "Vuelve a iniciar sesión en Claude Code";
+"notify.signIn.body" = "PeakBar ya no puede leer tu uso. Haz clic para iniciar sesión.";

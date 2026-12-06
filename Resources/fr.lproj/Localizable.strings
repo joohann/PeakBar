@@ -26,9 +26,9 @@
 "usage.week" = "Semaine";
 "usage.resets" = "Réinitialisation %@";
 "usage.loading" = "Chargement de l’utilisation…";
-"usage.notSignedIn" = "Non connecté à Claude Code. Exécutez %@ dans Terminal.";
+"usage.notSignedIn" = "Non connecté à Claude Code.";
 "usage.keychainDenied" = "Pas d’accès au trousseau. Autorisez l’accès et actualisez.";
-"usage.expired" = "Connexion expirée. Exécutez %@ dans Terminal pour vous reconnecter.";
+"usage.expired" = "Connexion à Claude Code expirée.";
 "usage.rateLimited" = "Trop de requêtes. Nouvel essai plus tard.";
 "usage.unavailable" = "Utilisation indisponible.";
 "action.showMenuBarUsage" = "Afficher l’utilisation";
@@ -88,3 +88,10 @@
 "bar.week" = "S %@";
 "week.first" = "Votre limite hebdomadaire sera atteinte avant cette session.";
 "week.firstCost" = "Votre limite hebdomadaire sera atteinte avant cette session : une session complète prend environ %@ de la semaine.";
+"usage.stale" = "Pas à jour : dernière mise à jour %@.";
+"usage.signingIn" = "En attente de connexion dans le navigateur…";
+"usage.signInHint" = "Ouvre votre navigateur. PeakBar s’actualise ensuite tout seul.";
+"action.signIn" = "Se reconnecter";
+"action.refreshNow" = "Actualiser";
+"notify.signIn.title" = "Reconnectez-vous à Claude Code";
+"notify.signIn.body" = "PeakBar ne peut plus lire votre utilisation. Cliquez pour vous connecter.";
