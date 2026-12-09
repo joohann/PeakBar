@@ -94,3 +94,4 @@
 "action.refreshNow" = "Nu vernieuwen";
 "notify.signIn.title" = "Log opnieuw in bij Claude Code";
 "notify.signIn.body" = "PeakBar kan je verbruik niet meer lezen. Klik om in te loggen.";
+"usage.renewing" = "Wachten tot Claude Code de login vernieuwt.";

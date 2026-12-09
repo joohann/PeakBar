@@ -95,3 +95,4 @@
 "action.refreshNow" = "Şimdi yenile";
 "notify.signIn.title" = "Claude Code'a yeniden giriş yap";
 "notify.signIn.body" = "PeakBar kullanımını artık okuyamıyor. Giriş için tıkla.";
+"usage.renewing" = "Claude Code'un oturumu yenilemesi bekleniyor.";

@@ -91,6 +91,7 @@ struct UsageSection: View {
         case .notSignedIn?: return l.t("usage.notSignedIn")
         case .keychainDenied?: return l.t("usage.keychainDenied")
         case .expired?: return l.t("usage.expired")
+        case .renewing?: return l.t("usage.renewing")
         case .rateLimited?: return l.t("usage.rateLimited")
         case .unavailable?: return l.t("usage.unavailable")
         case nil: return usage == nil ? l.t("usage.loading") : nil

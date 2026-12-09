@@ -95,3 +95,4 @@
 "action.refreshNow" = "Actualiser";
 "notify.signIn.title" = "Reconnectez-vous à Claude Code";
 "notify.signIn.body" = "PeakBar ne peut plus lire votre utilisation. Cliquez pour vous connecter.";
+"usage.renewing" = "En attente du renouvellement de la connexion par Claude Code.";

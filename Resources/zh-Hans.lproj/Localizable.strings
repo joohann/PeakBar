@@ -95,3 +95,4 @@
 "action.refreshNow" = "立即刷新";
 "notify.signIn.title" = "重新登录 Claude Code";
 "notify.signIn.body" = "PeakBar 无法再读取你的用量。点击登录。";
+"usage.renewing" = "正在等待 Claude Code 续期登录。";

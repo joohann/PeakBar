@@ -21,7 +21,7 @@ struct MenuBarApp: App {
                     betaHeader: config.usage.betaHeader,
                     userAgent: "\(config.appName)/\(config.version)",
                     tokens: KeychainTokenProvider(service: config.usage.keychainService),
-                    refresher: ClaudeCLIRefresher(candidatePaths: config.usage.cliPaths)
+                    refresher: CautiousRefresher(inner: ClaudeCLIRefresher(candidatePaths: config.usage.cliPaths))
                 ),
                 loginItem: MainAppLoginItem(),
                 preferences: preferences,

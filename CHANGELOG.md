@@ -7,6 +7,10 @@
 - **Sign in again from PeakBar.** When Claude Code is signed out, the panel shows a Sign in again button and a notification offers the same. PeakBar runs Claude Code's own `claude auth login`, which opens your browser; if that does not finish, Terminal opens with the command.
 - **See when usage is not up to date.** After 15 minutes without a fresh reading, a cloud with a stroke stands before the percentage and the weekly arc is hidden; the panel shows when it was last updated, with a Refresh now button. A key replaces the percentage when you are signed out. Opening the panel retries at once.
 
+### Fixed
+
+- **Fewer forced sign-ins.** PeakBar no longer renews the Claude Code login itself while Claude Code is running, since two renewals at once can sign you out. It waits for Claude Code to renew it, and only renews itself after 15 minutes without Claude Code running, or after an hour.
+
 ## 1.5.0
 
 ### New

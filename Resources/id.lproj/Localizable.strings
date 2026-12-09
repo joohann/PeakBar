@@ -95,3 +95,4 @@
 "action.refreshNow" = "Muat ulang sekarang";
 "notify.signIn.title" = "Masuk lagi ke Claude Code";
 "notify.signIn.body" = "PeakBar tidak bisa membaca penggunaanmu lagi. Klik untuk masuk.";
+"usage.renewing" = "Menunggu Claude Code memperbarui login.";

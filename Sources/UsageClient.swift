@@ -18,6 +18,8 @@ enum UsageError: Error, Equatable {
     case notSignedIn
     case keychainDenied
     case expired
+    /// The token expired and PeakBar waits for Claude Code to renew it.
+    case renewing
     case rateLimited
     case unavailable
 }
@@ -57,13 +59,16 @@ struct OAuthUsageClient: UsageProviding {
     func fetch() async throws -> Usage {
         guard url.scheme == "https" else { throw UsageError.unavailable }
         do {
-            return try await fetchOnce()
+            let usage = try await fetchOnce()
+            await refresher.tokenWorked()
+            return usage
         } catch UsageError.expired {
             // Let Claude Code renew its token, then try exactly once more.
             switch await refresher.refresh() {
             case .renewed: return try await fetchOnce()
             case .signedOut: throw UsageError.notSignedIn
             case .failed: throw UsageError.expired
+            case .deferred: throw UsageError.renewing
             }
         }
     }

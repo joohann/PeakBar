@@ -95,3 +95,4 @@
 "action.refreshNow" = "Refresh now";
 "notify.signIn.title" = "Sign in to Claude Code again";
 "notify.signIn.body" = "PeakBar can no longer read your usage. Click to sign in.";
+"usage.renewing" = "Waiting for Claude Code to renew the login.";

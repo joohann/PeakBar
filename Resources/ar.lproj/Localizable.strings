@@ -95,3 +95,4 @@
 "action.refreshNow" = "حدّث الآن";
 "notify.signIn.title" = "سجّل الدخول إلى Claude Code مجددًا";
 "notify.signIn.body" = "لم يعد PeakBar قادرًا على قراءة استخدامك. انقر لتسجيل الدخول.";
+"usage.renewing" = "بانتظار أن يجدّد Claude Code تسجيل الدخول.";
