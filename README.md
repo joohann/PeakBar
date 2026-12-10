@@ -129,7 +129,7 @@ Usage only works if [Claude Code](https://docs.claude.com/en/docs/claude-code) i
 - reads Claude Code's access token from the macOS Keychain, read only, through `/usr/bin/security`: the tool Claude Code itself uses to store it, so macOS does not ask for your password (also not after Claude Code renews its token),
 - keeps it in memory only, never logs it or writes it to disk,
 - sends it only over HTTPS to the endpoint in `config.json`, identifying itself as PeakBar,
-- when the token has expired, runs `claude auth status` so **Claude Code renews its own token**. PeakBar never touches the refresh token.
+- when the token has expired, makes the smallest possible Claude Code call (one short answer from the smallest model, no tools, nothing saved) so **Claude Code renews its own token**. While Claude Code runs in a terminal, PeakBar first waits 15 minutes for it to do so. PeakBar never touches the refresh token.
 
 Without Claude Code, peak hours and status still work.
 

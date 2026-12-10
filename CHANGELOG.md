@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Usage comes back after the login expires.** Claude Code's login lasts 8 hours and is renewed only when Claude Code is used; `claude auth status`, which PeakBar relied on, does not renew it. PeakBar now renews it with the smallest possible Claude Code call (one short answer from the smallest model, nothing saved), and checks that the login really works again. With Claude Code running in a terminal it first waits 15 minutes for Claude Code to do it. This likely also ends most of the sign-ins that seemed needed several times a day.
+
 ## 1.6.0
 
 ### New
