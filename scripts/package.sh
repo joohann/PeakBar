@@ -44,6 +44,7 @@ cat > appcast.xml <<XML
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>$APP_NAME</title>
+    <sparkle:bundleIdentifier>$(cfg bundleId)</sparkle:bundleIdentifier>
     <item>
       <title>$APP_NAME $VERSION</title>
       <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>

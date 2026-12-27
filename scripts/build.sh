@@ -75,7 +75,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>SUPublicEDKey</key><string>$(cfg update.publicKey)</string>
   <key>SUEnableAutomaticChecks</key><true/>
   <key>SURequireSignedFeed</key><true/>
+  <key>SURequireFeedBundleIdentifier</key><true/>
   <key>SUVerifyUpdateBeforeExtraction</key><true/>
+  <key>SUAllowsPackageUpdates</key><false/>
+  <key>SUAllowsKeyRotationBeforeExtraction</key><false/>
   <key>SUAutomaticallyUpdate</key><false/>
   <key>SUScheduledCheckInterval</key><integer>$(cfg update.checkSeconds)</integer>
 </dict></plist>

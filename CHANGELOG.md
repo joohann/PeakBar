@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Sparkle 2.11.1.** The component that installs updates is now the latest version, with its security fixes. The issues it fixes concern sandboxed apps, package installers and delta updates, none of which PeakBar uses.
+- **Stricter update checks.** PeakBar now accepts only an update feed made for PeakBar itself, and refuses package installers and a change of signing key.
+
 ## 1.6.1
 
 ### Fixed
