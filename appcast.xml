@@ -5,22 +5,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>PeakBar</title>
     <sparkle:bundleIdentifier>nl.majikan.peakbar</sparkle:bundleIdentifier>
     <item>
-      <title>PeakBar 1.6.2</title>
-      <pubDate>Sun, 27 Dec 2026 21:18:29 +0000</pubDate>
-      <sparkle:version>1.6.2</sparkle:version>
-      <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+      <title>PeakBar 1.6.3</title>
+      <pubDate>Wed, 30 Dec 2026 17:13:40 +0000</pubDate>
+      <sparkle:version>1.6.3</sparkle:version>
+      <sparkle:shortVersionString>1.6.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/joohann/PeakBar/releases/tag/v1.6.2</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/joohann/PeakBar/releases/tag/v1.6.3</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown"><![CDATA[
-### Changed
+### Security
 
-- **Sparkle 2.11.1.** The component that installs updates is now the latest version, with its security fixes. The issues it fixes concern sandboxed apps, package installers and delta updates, none of which PeakBar uses.
-- **Stricter update checks.** PeakBar now accepts only an update feed made for PeakBar itself, and refuses package installers and a change of signing key.
+- **Sparkle 2.11.2.** Fixes a [high severity issue](https://github.com/sparkle-project/Sparkle/security/advisories/GHSA-x8vx-9cjg-vr2f) in the component that installs updates, which affects apps signed like PeakBar. If macOS asks for an administrator password during an update, another program already running on your Mac could misuse that update to gain full control. If your updates ask for a password, install this version by hand from the DMG instead.
 ]]></description>
-      <enclosure url="https://github.com/joohann/PeakBar/releases/download/v1.6.2/PeakBar-1.6.2.dmg" type="application/octet-stream" sparkle:edSignature="7k3pyPMD1+nBOVHtkw7TxLobqGNjVu7dkxNBWXoWtu+ggXw17af+lCqg+Zun3RCeYFGIlc6a8nNC7LKfDK5YDw==" length="2029400"></enclosure>
+      <enclosure url="https://github.com/joohann/PeakBar/releases/download/v1.6.3/PeakBar-1.6.3.dmg" type="application/octet-stream" sparkle:edSignature="wphdQkVli7KVj9Q0Wps6JiYoTu7c87fuClYPJ+BRofVLvxQGFeGmjiMbsTNrcYEIrLUlUcBfUHMGyD2kg81iAg==" length="2038106"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Nn4jPjXW3xt/lIjT+ANC5Rwu0iiKt5JLoXG/FFQM84qUBoJ7SEjFnW/P1ntIH5m+03wtTfBCz7yOODCl06SsAg==
-length: 1673
+edSignature: e2SafF3/YEsnYGF7oNFcrL1L4JTXQLL/Ui/ist+2zF7sJJb5AAgppKJFi4KoeZt0MMCOt7fBAAkANX9IXl9kCw==
+length: 1755
 -->
