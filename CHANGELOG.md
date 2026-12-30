@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.3
+
+### Security
+
+- **Sparkle 2.11.2.** Fixes a [high severity issue](https://github.com/sparkle-project/Sparkle/security/advisories/GHSA-x8vx-9cjg-vr2f) in the component that installs updates, which affects apps signed like PeakBar. If macOS asks for an administrator password during an update, another program already running on your Mac could misuse that update to gain full control. If your updates ask for a password, install this version by hand from the DMG instead.
+
 ## 1.6.2
 
 ### Changed
